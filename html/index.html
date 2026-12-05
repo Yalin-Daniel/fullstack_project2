@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - התחברות</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/login.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <div class="logo">🎮 Fun Arcade</div>
+
+    <main class="auth-container">
+
+        <section class="auth-banner">
+            <div class="game-icon">🎮</div>
+            <h2>מוכנים לשחק?</h2>
+            <p>שחקו, אתגרו את עצמכם ושברו שיאים!</p>
+        </section>
+
+        <section class="auth-form">
+
+            <h1>איזה כיף שחזרתם!</h1>
+            <p>התחברו כדי להתחיל לשחק</p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="username">שם משתמש</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="הכניסו שם משתמש"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="הכניסו סיסמה"
+                           required>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">זכור אותי</label>
+                </div>
+
+                <p class="error-message" id="login-error"></p>
+
+                <button type="submit">בואו נשחק!</button>
+
+            </form>
+
+            <p class="auth-link">
+                עדיין אין לכם חשבון?
+                <a href="register.html">הירשמו עכשיו</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+</html>

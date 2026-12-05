@@ -1,0 +1,83 @@
+/* Login and register pages */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    display: flex;
+    width: 90%;
+    max-width: 900px;
+    background-color: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #E5E0F0;
+    margin: 30px auto;
+}
+
+/* Illustration section */
+
+.auth-banner {
+    flex: 1;
+    background-color: #7656D6;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.auth-banner h2 {
+    color: white;
+}
+
+.game-icon {
+    font-size: 100px;
+}
+
+/* Form section */
+
+.auth-form {
+    flex: 1;
+    padding: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form button {
+    width: 100%;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.remember-me input {
+    width: auto;
+}
+
+.remember-me label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.error-message {
+    color: #C03939;
+    font-size: 14px;
+}
