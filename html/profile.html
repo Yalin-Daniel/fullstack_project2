@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - הפרופיל שלי</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🎮 Fun Arcade</div>
+
+        <nav>
+            <a href="games.html">משחקים</a>
+            <a href="profile.html">הפרופיל שלי</a>
+            <button id="logout-btn">התנתקות</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Profile header -->
+        <section class="card profile-header">
+            <div class="profile-icon">👤</div>
+            <h1 id="welcome-message">שלום!</h1>
+            <p id="profile-username"></p>
+            <p>ברוכים הבאים לאזור האישי שלכם</p>
+        </section>
+
+        <!-- User statistics -->
+        <section class="profile-stats">
+
+            <div class="card stat-card">
+                <div class="stat-icon">🎮</div>
+                <h2 id="games-count">0</h2>
+                <p>משחקים ששוחקו</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="stat-icon">🏆</div>
+                <h2 id="total-score">0</h2>
+                <p>ניקוד כולל</p>
+            </div>
+
+            <div class="card stat-card">
+                <div class="stat-icon">📊</div>
+                <h2 id="login-count">0</h2>
+                <p>כניסות לאתר</p>
+            </div>
+
+        </section>
+
+        <!-- Personal information -->
+        <section class="card profile-details">
+
+            <h2>פרטים אישיים</h2>
+
+            <div class="detail-row">
+                <strong>שם מלא:</strong>
+                <span id="full-name"></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>כתובת מייל:</strong>
+                <span id="email"></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>תאריך הרשמה:</strong>
+                <span id="registration-date"></span>
+            </div>
+
+            <div class="detail-row">
+                <strong>התחברות אחרונה:</strong>
+                <span id="last-login"></span>
+            </div>
+
+        </section>
+
+        <!-- Game history -->
+        <section class="card history-section">
+
+            <h2>היסטוריית משחקים</h2>
+
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>משחק</th>
+                        <th>תאריך</th>
+                        <th>רמת קושי</th>
+                        <th>ניקוד</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-body">
+                </tbody>
+            </table>
+
+            <p id="empty-history">
+                עדיין אין משחקים בהיסטוריה
+            </p>
+
+        </section>
+
+        <div class="profile-actions">
+            <a href="games.html" class="btn">
+                בואו נשחק! 🎮
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+
+</html>
