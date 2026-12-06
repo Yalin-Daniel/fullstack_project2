@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - משחקים</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/games.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/games.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🎮 Fun Arcade</div>
+
+        <nav>
+            <a href="games.html">משחקים</a>
+            <a href="profile.html">הפרופיל שלי</a>
+            <button id="logout-btn">התנתקות</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Current user summary -->
+        <section class="card welcome-banner">
+            <div>
+                <h1 id="welcome-title">שלום!</h1>
+                <p>בחרו משחק והתחילו לצבור נקודות</p>
+            </div>
+
+            <div class="user-quick-stats">
+                <div class="quick-stat">
+                    <span class="quick-stat-label">ניקוד כולל</span>
+                    <strong id="user-total-score">0</strong>
+                </div>
+                <div class="quick-stat">
+                    <span class="quick-stat-label">משחקים ששוחקו</span>
+                    <strong id="user-games-count">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games grid -->
+        <section class="games-section">
+            <h2>המשחקים שלנו</h2>
+
+            <div class="games-grid">
+
+                <!-- Active game 1: Whack-a-Mole -->
+                <article class="card game-card">
+                    <div class="game-emoji">🐹</div>
+                    <h3>הכה בחפרפרת</h3>
+                    <p>הכו בחפרפרות שצצות מהחורים לפני שהזמן נגמר, עם 3 רמות קושי!</p>
+                    <a href="whack-a-mole.html" class="btn">שחק עכשיו</a>
+                </article>
+
+                <!-- Active game 2: Simon Says -->
+                <article class="card game-card">
+                    <div class="game-emoji">🔴</div>
+                    <h3>סיימון אומר</h3>
+                    <p>זכרו את רצף הצבעים והצלילים וחזרו עליו בדיוק בכל שלב.</p>
+                    <a href="simon.html" class="btn">שחק עכשיו</a>
+                </article>
+
+                <!-- Coming soon games -->
+                <article class="card game-card locked-game">
+                    <span class="coming-soon-badge">עדיין בפיתוח</span>
+                    <div class="game-emoji">🧩</div>
+                    <h3>פאזל הזזה</h3>
+                    <p>סדרו את האריחים לפי הסדר בכמה שפחות מהלכים.</p>
+                    <button disabled>בקרוב...</button>
+                </article>
+
+                <article class="card game-card locked-game">
+                    <span class="coming-soon-badge">עדיין בפיתוח</span>
+                    <div class="game-emoji">🃏</div>
+                    <h3>משחק הזיכרון</h3>
+                    <p>מצאו את כל זוגות הקלפים התואמים בזמן הקצר ביותר.</p>
+                    <button disabled>בקרוב...</button>
+                </article>
+
+                <article class="card game-card locked-game">
+                    <span class="coming-soon-badge">עדיין בפיתוח</span>
+                    <div class="game-emoji">🐍</div>
+                    <h3>סנייק</h3>
+                    <p>אספו תפוחים, האריכו את הנחש והימנעו מהקירות.</p>
+                    <button disabled>בקרוב...</button>
+                </article>
+
+                <article class="card game-card locked-game">
+                    <span class="coming-soon-badge">עדיין בפיתוח</span>
+                    <div class="game-emoji">🔢</div>
+                    <h3>סודוקו</h3>
+                    <p>מלאו את הלוח במספרים מ-1 עד 9 בלי לחזור על אף ספרה.</p>
+                    <button disabled>בקרוב...</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="card leaderboard-section">
+            <h2>טבלת הדירוגים 🏆</h2>
+
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>מקום</th>
+                        <th>שם משתמש</th>
+                        <th>משחקים ששוחקו</th>
+                        <th>ניקוד כולל</th>
+                        <th>משחק אחרון</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboard-body">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+
+</html>

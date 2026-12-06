@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - הכה בחפרפרת</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/whack-a-mole.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/whack-a-mole.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🎮 Fun Arcade</div>
+
+        <nav>
+            <a href="games.html">משחקים</a>
+            <a href="profile.html">הפרופיל שלי</a>
+            <button id="logout-btn">התנתקות</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="card game-wrapper">
+
+            <div class="game-header">
+                <h1>🐹 הכה בחפרפרת</h1>
+                <p>לחצו על החפרפרות כשהן מציצות מהחורים לפני שהזמן נגמר!</p>
+            </div>
+
+            <!-- Controls and stats -->
+            <div class="game-controls">
+                <div class="control-group">
+                    <label for="difficulty-select">רמת קושי:</label>
+                    <select id="difficulty-select">
+                        <option value="easy">קל</option>
+                        <option value="medium" selected>בינוני</option>
+                        <option value="hard">קשה</option>
+                    </select>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <span>ניקוד</span>
+                        <strong id="score">0</strong>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>זמן נותר</span>
+                        <strong id="time-left">30</strong>
+                    </div>
+                </div>
+
+                <button id="start-btn">התחל משחק</button>
+            </div>
+
+            <p id="game-message" class="game-message"></p>
+
+            <!-- 3x3 Game board -->
+            <div class="game-board" id="game-board">
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+                <div class="hole"><div class="mole">🐹</div></div>
+            </div>
+
+            <div class="game-footer-actions">
+                <a href="games.html" class="btn">חזרה למשחקים</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+
+</html>

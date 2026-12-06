@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - הרשמה</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/register.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <div class="logo">🎮 Fun Arcade</div>
+
+    <main class="auth-container">
+
+        <section class="auth-banner">
+            <div class="game-icon">🕹️</div>
+            <h2>מצטרפים למשחק!</h2>
+            <p>צרו חשבון חדש, שמרו הישגים והתחרו על המקום הראשון!</p>
+        </section>
+
+        <section class="auth-form">
+
+            <h1>יצירת חשבון חדש</h1>
+            <p>מלאו את הפרטים כדי להירשם</p>
+
+            <form id="register-form">
+
+                <div class="form-group">
+                    <label for="first-name">שם פרטי</label>
+                    <input type="text"
+                           id="first-name"
+                           name="firstName"
+                           placeholder="הכניסו שם פרטי"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">שם משפחה</label>
+                    <input type="text"
+                           id="last-name"
+                           name="lastName"
+                           placeholder="הכניסו שם משפחה"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">אימייל</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="הכניסו כתובת אימייל"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">שם משתמש</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="בחרו שם משתמש"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="בחרו סיסמה (לפחות 6 תווים)"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">אימות סיסמה</label>
+                    <input type="password"
+                           id="confirm-password"
+                           name="confirmPassword"
+                           placeholder="הכניסו את הסיסמה שוב"
+                           required>
+                </div>
+
+                <p class="error-message" id="register-error"></p>
+
+                <button type="submit">הירשמו עכשיו</button>
+
+            </form>
+
+            <p class="auth-link">
+                כבר יש לכם חשבון?
+                <a href="index.html">התחברו כאן</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+</html>
