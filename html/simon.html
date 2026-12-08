@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Arcade - סיימון אומר</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/simon.css">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/simon.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="games.html" class="logo">🎮 Fun Arcade</a>
+
+        <nav>
+            <a href="games.html">משחקים</a>
+            <a href="profile.html">הפרופיל שלי</a>
+            <button id="logout-btn">התנתקות</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Game introduction -->
+        <section class="game-title">
+            <h1>🧠 סיימון אומר</h1>
+            <p>זכרו את רצף הצבעים וחזרו עליו לפי הסדר!</p>
+        </section>
+
+        <!-- Game statistics -->
+        <section class="game-stats">
+
+            <div class="card stat">
+                <h3>סיבוב</h3>
+                <p id="round">0</p>
+            </div>
+
+            <div class="card stat">
+                <h3>ניקוד</h3>
+                <p id="score">0</p>
+            </div>
+
+            <div class="card stat">
+                <h3>שיא אישי</h3>
+                <p id="high-score">0</p>
+            </div>
+
+        </section>
+
+        <!-- Main game area -->
+        <section class="card game-area">
+
+            <!-- Difficulty selection -->
+            <div class="game-controls">
+
+                <label for="difficulty">רמת קושי:</label>
+
+                <select id="difficulty">
+                    <option value="easy">קל</option>
+                    <option value="medium">בינוני</option>
+                    <option value="hard">קשה</option>
+                </select>
+
+            </div>
+
+            <!-- Dynamic game message -->
+            <p id="game-message" aria-live="polite">
+                לחצו על התחלת משחק כדי לשחק
+            </p>
+
+            <!-- Simon game board -->
+            <div class="simon-board">
+
+                <button type="button"
+                        class="color-button green"
+                        id="green"
+                        aria-label="ירוק">
+                </button>
+
+                <button type="button"
+                        class="color-button red"
+                        id="red"
+                        aria-label="אדום">
+                </button>
+
+                <button type="button"
+                        class="color-button yellow"
+                        id="yellow"
+                        aria-label="צהוב">
+                </button>
+
+                <button type="button"
+                        class="color-button blue"
+                        id="blue"
+                        aria-label="כחול">
+                </button>
+
+                <div class="board-center">
+                    SIMON
+                </div>
+
+            </div>
+
+            <!-- Game buttons -->
+            <div class="game-actions">
+
+                <button id="start-btn">התחלת משחק</button>
+
+                <button id="restart-btn" disabled>
+                    משחק מחדש
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Game instructions -->
+        <section class="card game-instructions">
+
+            <h2>💡 איך משחקים?</h2>
+
+            <ol>
+                <li>בחרו רמת קושי והתחילו משחק.</li>
+                <li>צפו ברצף הצבעים המהבהבים.</li>
+                <li>לחצו על הצבעים לפי הסדר שהוצג.</li>
+                <li>בכל סיבוב יתווסף צבע חדש לרצף.</li>
+                <li>נסו להגיע לניקוד הגבוה ביותר!</li>
+            </ol>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fun Arcade</p>
+    </footer>
+
+</body>
+
+</html>

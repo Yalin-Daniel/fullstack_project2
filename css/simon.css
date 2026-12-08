@@ -1,0 +1,235 @@
+/* Game title */
+
+.game-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.game-title h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.game-title p {
+    color: #77708A;
+    font-size: 18px;
+}
+
+
+/* Game statistics */
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h3 {
+    margin: 0;
+    color: #77708A;
+}
+
+.stat p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #7656D6;
+    margin: 10px 0 0;
+}
+
+
+/* Main game area */
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* Difficulty selection */
+
+.game-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-controls label {
+    margin: 0;
+}
+
+.game-controls select {
+    padding: 10px 20px;
+    border: 1px solid #D8D2E8;
+    border-radius: 10px;
+    background-color: white;
+    font-size: 16px;
+    color: #30294D;
+    cursor: pointer;
+}
+
+
+/* Game message */
+
+#game-message {
+    background-color: #F7F5FF;
+    color: #7656D6;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    width: 100%;
+    margin: 0;
+}
+
+
+/* Simon game board */
+
+.simon-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+
+    width: 320px;
+    height: 320px;
+    padding: 10px;
+
+    background-color: #30294D;
+    border-radius: 50%;
+    overflow: hidden;
+
+    direction: ltr;
+    box-shadow: 0 8px 20px #D8D2E8;
+}
+
+
+/* Colored buttons */
+
+.color-button {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.color-button.green {
+    background-color: #50C991;
+}
+
+.color-button.red {
+    background-color: #F57282;
+}
+
+.color-button.yellow {
+    background-color: #FFD166;
+}
+
+.color-button.blue {
+    background-color: #6495ED;
+}
+
+
+/* Override the shared button hover */
+
+.color-button:hover {
+    transform: none;
+}
+
+.color-button.green:hover {
+    background-color: #50C991;
+}
+
+.color-button.red:hover {
+    background-color: #F57282;
+}
+
+.color-button.yellow:hover {
+    background-color: #FFD166;
+}
+
+.color-button.blue:hover {
+    background-color: #6495ED;
+}
+
+
+/* Flash effect */
+
+.color-button.active,
+.color-button.active:hover {
+    background-color: white;
+    box-shadow: inset 0 0 25px white;
+    /*- inset – inner shadow.
+- 0 – no horizontal shift.
+- 0 – no vertical shift.
+- 25px – blur amount.
+- white – shadow color.*/
+}
+
+.color-button:disabled {
+    cursor: default;
+}
+
+
+/* Center of the board */
+
+.board-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /*Move the circle 55 pixels to the left and 55 pixels up, so that its center is exactly in the center of the board.*/
+    transform: translate(-50%, -50%); 
+
+    width: 110px;
+    height: 110px;
+
+    background-color: white;
+    border: 8px solid #30294D;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 22px;
+    font-weight: bold;
+    color: #30294D;
+    pointer-events: none;
+}
+
+
+/* Game action buttons */
+
+.game-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.game-actions button:disabled {
+    background-color: #E9E6EF;
+    color: #9991AA;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Game instructions */
+
+.game-instructions {
+    margin-top: 30px;
+}
+
+.game-instructions li {
+    margin-bottom: 10px;
+}
