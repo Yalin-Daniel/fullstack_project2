@@ -39,13 +39,11 @@ function getCookie(name) {
 // Returns the currently logged-in user
 function getCurrentUser() {
     const username = getCookie("currentUser");
-
     if (username === null) {
         return null;
     }
 
     const user = findUser(username);
-
     if (user === undefined) {
         return null;
     }

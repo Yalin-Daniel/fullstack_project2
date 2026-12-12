@@ -87,6 +87,6 @@ function handleLogin(event) {
         + "; expires=" + expiration.toUTCString()
         + "; path=/; SameSite=Lax"; //A basic security setting that restricts sending cookies in requests originating from other sites.
 
-    // Redirect to games page
+    // Redirect to profile page
     window.location.href = "profile.html";
 }

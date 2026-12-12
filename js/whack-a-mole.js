@@ -46,6 +46,7 @@ let lastHoleIndex = -1;
 let countdownTimer = null;
 let moleTimer = null;
 let currentSettings = DIFFICULTY_SETTINGS.medium;
+let selectedDifficulty = "medium";
 
 // Register click event on each mole
 for (let i = 0; i < moles.length; i++) {
@@ -61,7 +62,7 @@ function startGame() {
     clearTimers();
     hideAllMoles();
 
-    const selectedDifficulty = difficultySelect.value;
+    selectedDifficulty = difficultySelect.value;
     currentSettings = DIFFICULTY_SETTINGS[selectedDifficulty];
 
     score = 0;
@@ -162,7 +163,7 @@ function saveGameResult() {
     const result = {
         gameName: "Whack-a-Mole",
         date: new Date().toISOString(),
-        difficulty: currentSettings.label,
+        difficulty: selectedDifficulty,
         score: score
     };
 
@@ -182,10 +183,4 @@ function hideAllMoles() {
         moles[i].classList.remove("up");
         moles[i].classList.remove("whacked");
     }
-}
-
-// Logs out the current user
-function logout() {
-    deleteCookie("currentUser");
-    window.location.href = "index.html";
 }

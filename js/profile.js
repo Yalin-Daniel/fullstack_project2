@@ -15,6 +15,11 @@ const emptyHistory = document.getElementById("empty-history");
 const logoutBtn = document.getElementById("logout-btn");
 
 const currentUser = getCurrentUser();
+const difficultyLabels = {
+    easy: "קל",
+    medium: "בינוני",
+    hard: "קשה"
+};
 
 if (currentUser === null) {
     window.location.href = "index.html";
@@ -39,16 +44,7 @@ function showProfile(user) {
     showGameHistory(user.gameHistory);
 }
 
-// Calculates the total score
-function calculateTotalScore(history) {
-    let total = 0;
 
-    for (let i = 0; i < history.length; i++) {
-        total += history[i].score;
-    }
-
-    return total;
-}
 
 // Displays the user's game history
 function showGameHistory(history) {
@@ -67,7 +63,8 @@ function showGameHistory(history) {
         const row = createRow([
             game.gameName,
             new Date(game.date).toLocaleDateString("he-IL"),
-            game.difficulty,
+            //game.difficulty,
+            difficultyLabels[game.difficulty] || game.difficulty,
             game.score
         ]);
 
@@ -78,8 +75,3 @@ function showGameHistory(history) {
 // Logout event
 logoutBtn.addEventListener("click", logout);
 
-// Logs out the current user
-function logout() {
-    deleteCookie("currentUser");
-    window.location.href = "index.html";
-}

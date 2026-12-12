@@ -9,7 +9,8 @@ const currentUser = getCurrentUser();
 
 if (currentUser === null) {
     window.location.href = "index.html";
-} else {
+}
+else {
     showUserSummary(currentUser);
     showLeaderboard();
 }
@@ -21,16 +22,6 @@ function showUserSummary(user) {
     userTotalScore.textContent = calculateTotalScore(user.gameHistory);
 }
 
-// Calculates total score from a user's game history
-function calculateTotalScore(history) {
-    let total = 0;
-
-    for (let i = 0; i < history.length; i++) {
-        total += history[i].score;
-    }
-
-    return total;
-}
 
 // Returns the name of the last game played by the user
 function getLastGame(history) {
@@ -45,7 +36,6 @@ function getLastGame(history) {
 // Displays the leaderboard sorted by total score
 function showLeaderboard() {
     leaderboardBody.innerHTML = "";
-
     const users = getUsers();
 
     // Sort users by total score (highest first)
@@ -76,9 +66,3 @@ function showLeaderboard() {
 
 // Logout event
 logoutBtn.addEventListener("click", logout);
-
-// Logs out the current user
-function logout() {
-    deleteCookie("currentUser");
-    window.location.href = "index.html";
-}

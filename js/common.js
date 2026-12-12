@@ -2,7 +2,6 @@
 function createCell(value) {
     const cell = document.createElement("td");
     cell.textContent = value;
-
     return cell;
 }
 
@@ -15,4 +14,23 @@ function createRow(values) {
     }
 
     return row;
+}
+
+// Calculates the total score
+function calculateTotalScore(history) {
+    let total = 0;
+
+    for (let i = 0; i < history.length; i++) {
+        total += history[i].score;
+    }
+
+    return total;
+}
+
+
+
+// Logs out the current user
+function logout() {
+    deleteCookie("currentUser"); //  in storage.js
+    window.location.href = "index.html";
 }
