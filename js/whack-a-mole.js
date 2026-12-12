@@ -9,7 +9,6 @@ const logoutBtn = document.getElementById("logout-btn");
 
 // Check logged-in user
 const currentUser = getCurrentUser();
-
 if (currentUser === null) {
     window.location.href = "index.html";
 }
@@ -18,20 +17,20 @@ if (currentUser === null) {
 const DIFFICULTY_SETTINGS = {
     easy: {
         label: "קל",
-        spawnInterval: 1000,
-        stayDuration: 1100,
+        spawnInterval: 1500,
+        stayDuration: 1600,
         points: 10
     },
     medium: {
         label: "בינוני",
-        spawnInterval: 750,
-        stayDuration: 800,
+        spawnInterval: 1000,
+        stayDuration: 1100,
         points: 15
     },
     hard: {
         label: "קשה",
-        spawnInterval: 550,
-        stayDuration: 600,
+        spawnInterval: 750,
+        stayDuration: 800,
         points: 20
     }
 };
@@ -45,7 +44,6 @@ let isGameRunning = false;
 let lastHoleIndex = -1;
 let countdownTimer = null;
 let moleTimer = null;
-let currentSettings = DIFFICULTY_SETTINGS.medium;
 let selectedDifficulty = "medium";
 
 // Register click event on each mole
@@ -63,7 +61,6 @@ function startGame() {
     hideAllMoles();
 
     selectedDifficulty = difficultySelect.value;
-    currentSettings = DIFFICULTY_SETTINGS[selectedDifficulty];
 
     score = 0;
     timeLeft = GAME_DURATION;
@@ -79,7 +76,7 @@ function startGame() {
 
     // Start mole spawning and countdown timers
     showRandomMole();
-    moleTimer = setInterval(showRandomMole, currentSettings.spawnInterval);
+    moleTimer = setInterval(showRandomMole, DIFFICULTY_SETTINGS[selectedDifficulty].spawnInterval);
     countdownTimer = setInterval(updateCountdown, 1000);
 }
 
@@ -105,7 +102,7 @@ function showRandomMole() {
     // Hide the mole after stayDuration
     setTimeout(function () {
         mole.classList.remove("up");
-    }, currentSettings.stayDuration);
+    }, DIFFICULTY_SETTINGS[selectedDifficulty].stayDuration);
 }
 
 // Handles clicking on a mole
@@ -116,16 +113,21 @@ function handleMoleClick(event) {
 
     const mole = event.target;
 
-    // Count hit only if the mole is currently up
-    if (!mole.classList.contains("up")) {
+    // Count hit only if the mole is currently up or if it has not been whacked yet
+   if (!mole.classList.contains("up") || mole.classList.contains("whacked")) {
         return;
     }
 
-    score += currentSettings.points;
+    score += DIFFICULTY_SETTINGS[selectedDifficulty].points;
     scoreDisplay.textContent = score;
 
-    mole.classList.remove("up");
+    //mole.classList.remove("up");
+
     mole.classList.add("whacked");
+
+    setTimeout(function () {
+        mole.classList.remove("up");
+    }, 250);
 }
 
 // Updates the countdown timer every second
