@@ -205,7 +205,7 @@ function updateDisplay() {
 }
 
 
-// End Gameמ
+// End Game
 
 // End the current game and save the result
 function endGame() {

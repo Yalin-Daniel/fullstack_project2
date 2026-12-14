@@ -2,7 +2,6 @@
 const loginForm = document.getElementById("login-form");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
-const rememberMe = document.getElementById("remember-me");
 const loginError = document.getElementById("login-error");
 
 // Login settings
@@ -59,7 +58,7 @@ function handleLogin(event) {
             showError("סיסמה שגויה. נותרו " + remaining + " ניסיונות");
         }
 
-        saveUsers(users);
+        saveUsers(users); // save the updated user in LocalStorage
         return;
     }
 
@@ -71,20 +70,11 @@ function handleLogin(event) {
 
     saveUsers(users);
 
-    // Set cookie expiration time
-    let expiration = new Date();
-
-    if (rememberMe.checked) {
-        expiration.setTime(now + 7 * 24 * 60 * 60 * 1000);
-    } else {
-        expiration.setTime(now + 30 * 60 * 1000);
-    }
 
     // Save logged-in user in a cookie
     //- encodeURIComponent() – Converts special characters to an appropriate format,
     //  so that they do not interfere with the cookie structure.
     document.cookie = "currentUser=" + encodeURIComponent(username)
-        + "; expires=" + expiration.toUTCString()
         + "; path=/; SameSite=Lax"; //A basic security setting that restricts sending cookies in requests originating from other sites.
 
     // Redirect to profile page

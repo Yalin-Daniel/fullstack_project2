@@ -26,6 +26,7 @@ function getCookie(name) {
     const cookies = document.cookie.split(";");
 
     for (let i = 0; i < cookies.length; i++) {
+        // for example: currentUser=dani, parts[0] = currentUser, parts[1] = dani
         const parts = cookies[i].trim().split("=");
 
         if (parts[0] === name) {
@@ -53,5 +54,6 @@ function getCurrentUser() {
 
 // Deletes a cookie
 function deleteCookie(name) {
+    //Expiration time has passed.
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 }

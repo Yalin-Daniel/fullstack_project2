@@ -111,6 +111,7 @@ function handleMoleClick(event) {
         return;
     }
 
+    //Returns the DOM element on which the event originally occurred.
     const mole = event.target;
 
     // Count hit only if the mole is currently up or if it has not been whacked yet
